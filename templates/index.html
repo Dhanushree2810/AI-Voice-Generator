@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Generator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container glass-panel fade-in">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-microphone-lines waveform-icon"></i>
+                <h1><span class="gradient-text">AI Voice</span> Generator</h1>
+            </div>
+            <p class="subtitle">Turn any text into lifelike speech instantly.</p>
+        </header>
+
+        <main>
+            <form id="tts-form">
+                <div class="input-group">
+                    <label for="text-input">What should I say?</label>
+                    <textarea 
+                        id="text-input" 
+                        name="text" 
+                        placeholder="Type or paste your text here to convert into natural-sounding speech..."
+                        required
+                    ></textarea>
+                    <div class="character-count"><span id="char-count">0</span> chars</div>
+                    <div id="text-error" class="error-message">Please enter some text.</div>
+                </div>
+
+                <div class="controls">
+                    <div class="input-group">
+                        <label for="language-select">Voice Language</label>
+                        <div class="custom-select-wrapper">
+                            <select id="language-select" name="language">
+                                {% for lang in languages %}
+                                    <option value="{{ lang }}">{{ lang }}</option>
+                                {% endfor %}
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" id="generate-btn" class="primary-btn pulse-hover">
+                        <span class="btn-content" id="btn-content">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> 
+                            Convert & Play
+                        </span>
+                        <div class="loader hidden" id="spinner"></div>
+                    </button>
+                    <a href="#" id="download-btn" class="secondary-btn hidden" download>
+                        <i class="fa-solid fa-download"></i> Download MP3
+                    </a>
+                </div>
+            </form>
+
+            <div id="audio-player-container" class="audio-player hidden">
+                <div class="audio-info">
+                    <div class="audio-icon"><i class="fa-solid fa-music"></i></div>
+                    <div class="audio-details">
+                        <span class="audio-name" id="audio-filename">generated-audio.mp3</span>
+                        <span class="audio-status">Ready to play</span>
+                    </div>
+                </div>
+                <audio id="audio-element" controls>
+                    <source id="audio-source" src="" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+            
+            <div id="general-error" class="global-error hidden">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="error-text">An error occurred while generating speech.</span>
+                <button type="button" id="close-error"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by <a href="https://github.com/pndurette/gTTS" target="_blank">Google TTS Engine</a> & Flask</p>
+        </footer>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
